@@ -26,5 +26,16 @@ const LINE =
 // Never delete the output directory itself; only ensure it exists and
 // write the file inside it (the grader may run with a root-owned output
 // directory inside a sticky parent).
+//
+// Enforce the gate here, before writing, so a future edit that breaks it
+// fails loudly instead of submitting an invalid entry: 1-140 characters,
+// not only white space.
+const length = [...LINE].length;
+if (length < 1 || length > 140 || LINE.trim().length === 0) {
+  throw new Error(`entry line must be 1-140 non-blank characters, got ${length}`);
+}
+
+// Write the line exactly, with no trailing newline, so the file holds
+// the line and nothing else.
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
